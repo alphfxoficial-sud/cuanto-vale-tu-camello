@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Camellos - Precio Real Mercado Desierto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --sand-light: #fdf5e6; --sand-dark: #c2b280; --camel-orange: #f97316; }
+        body { background-color: var(--sand-light); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .desert-card { background: white; border-radius: 3rem; border: 4px solid var(--sand-dark); box-shadow: 20px 20px 60px #d9d0c3; }
+        .option-card { border: 2px solid #e5e7eb; transition: all 0.3s; cursor: pointer; background: white; border-radius: 1.5rem; }
+        .option-card:hover { transform: translateY(-5px); border-color: var(--camel-orange); }
+        .active { border-color: var(--camel-orange) !important; background-color: #fff7ed !important; box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.2); }
+        .anuncio { background: #e5e7eb; border: 2px dashed #9ca3af; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #6b7280; text-transform: uppercase; margin: 20px 0; }
+        .slider-orange { accent-color: var(--camel-orange); }
+    </style>
+</head>
+<body>
+
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 py-3 px-6 flex justify-between items-center border-b-2 border-orange-200">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl">🏜️</span>
+            <span class="font-black text-orange-600 italic">CAMEL-MARKET</span>
+        </div>
+        <div class="flex gap-4">
+<div class="flex gap-4">
+    <button onclick="translatePage('es')" class="hover:scale-125 transition shadow-sm">
+        <img src="https://flagcdn.com/w40/es.png" width="30" class="rounded-sm">
+    </button>
+    
+    <button onclick="translatePage('en')" class="hover:scale-125 transition shadow-sm">
+        <img src="https://flagcdn.com/w40/us.png" width="30" class="rounded-sm">
+    </button>
+    
+    <button onclick="translatePage('ar')" class="hover:scale-125 transition shadow-sm">
+        <img src="https://flagcdn.com/w40/ae.png" width="30" class="rounded-sm">
+    </button>
+    
+    <button onclick="translatePage('fr')" class="hover:scale-125 transition shadow-sm">
+        <img src="https://flagcdn.com/w40/fr.png" width="30" class="rounded-sm">
+    </button>
+    
+    <button onclick="translatePage('de')" class="hover:scale-125 transition shadow-sm">
+        <img src="https://flagcdn.com/w40/de.png" width="30" class="rounded-sm">
+    </button>
+</div>
+        </div>
+    </nav>
+
+    <header class="pt-12 pb-6 px-4 text-center">
+        <h1 id="main-title" class="text-5xl md:text-7xl font-black text-orange-700 tracking-tighter mb-4 uppercase">
+            ¿Cuál es tu precio real en el mercado del desierto?
+        </h1>
+        <div class="anuncio w-full max-w-4xl mx-auto h-24">Espacio para Anuncio de Cabecera (728x90)</div>
+    </header>
+
+    <main class="max-w-5xl mx-auto p-4">
+        <div class="desert-card p-8 md:p-16 mb-12">
+            
+            <div class="mb-16">
+                <h3 class="text-center font-black text-2xl mb-8 uppercase text-orange-800">1. Selección de Perfil</h3>
+                <div class="grid grid-cols-2 gap-8">
+                    <div onclick="setAttr('genero', 10, this)" class="option-card p-8 text-center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4128/4128176.png" class="w-24 mx-auto mb-4">
+                        <span class="font-black text-xl">HOMBRE</span>
+                    </div>
+                    <div onclick="setAttr('genero', 20, this)" class="option-card p-8 text-center">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4128/4128249.png" class="w-24 mx-auto mb-4">
+                        <span class="font-black text-xl">MUJER</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10 mb-16">
+                <div class="bg-orange-50 p-6 rounded-3xl border border-orange-100">
+                    <label class="block font-black text-lg mb-4 uppercase">Edad: <span id="vEdad" class="text-orange-600">25</span></label>
+                    <input type="range" id="edad" min="18" max="85" value="25" class="w-full h-4 slider-orange appearance-none bg-gray-200 rounded-full" oninput="document.getElementById('vEdad').innerText = this.value">
+                </div>
+                <div class="bg-orange-50 p-6 rounded-3xl border border-orange-100">
+                    <label class="block font-black text-lg mb-4 uppercase">Altura: <span id="vAltura" class="text-orange-600">175</span> cm</label>
+                    <input type="range" id="altura" min="130" max="230" value="175" class="w-full h-4 slider-orange appearance-none bg-gray-200 rounded-full" oninput="document.getElementById('vAltura').innerText = this.value">
+                </div>
+                <div class="bg-orange-50 p-6 rounded-3xl border border-orange-100">
+                    <label class="block font-black text-lg mb-4 uppercase">Peso: <span id="vPeso" class="text-orange-600">70</span> kg</label>
+                    <input type="range" id="peso" min="40" max="180" value="70" class="w-full h-4 slider-orange appearance-none bg-gray-200 rounded-full" oninput="document.getElementById('vPeso').innerText = this.value">
+                </div>
+            </div>
+
+            <div class="mb-16">
+                <h3 class="text-xl font-black mb-8 uppercase text-center border-b-2 border-orange-100 pb-4">2. Complexión Corporal</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div onclick="setAttr('cuerpo', 30, this)" class="option-card p-6 text-center font-bold">Atlético / Fit</div>
+                    <div onclick="setAttr('cuerpo', 15, this)" class="option-card p-6 text-center font-bold">Delgado</div>
+                    <div onclick="setAttr('cuerpo', 10, this)" class="option-card p-6 text-center font-bold">Fofisano</div>
+                    <div onclick="setAttr('cuerpo', 20, this)" class="option-card p-6 text-center font-bold">Robusto</div>
+                </div>
+            </div>
+
+            <div class="anuncio w-full h-48">Anuncio Intermedio (Bloque de productos)</div>
+        </div>
+ <div class="desert-card p-8 md:p-16 mb-12">
+            
+            <div class="grid md:grid-cols-2 gap-12 mb-16">
+                <div>
+                    <h3 class="font-black text-xl mb-6 uppercase text-orange-800 italic">3. Color de Cabello</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="setAttr('pelo', 20, this)" class="option-card p-4 text-center font-bold">Rubio / Albino</div>
+                        <div onclick="setAttr('pelo', 10, this)" class="option-card p-4 text-center font-bold">Moreno / Negro</div>
+                        <div onclick="setAttr('pelo', 25, this)" class="option-card p-4 text-center font-bold">Pelirrojo</div>
+                        <div onclick="setAttr('pelo', 5, this)" class="option-card p-4 text-center font-bold">Calvo / Rapado</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-black text-xl mb-6 uppercase text-orange-800 italic">4. Color de Ojos</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="setAttr('ojos', 25, this)" class="option-card p-4 text-center font-bold">Azules</div>
+                        <div onclick="setAttr('ojos', 20, this)" class="option-card p-4 text-center font-bold">Verdes</div>
+                        <div onclick="setAttr('ojos', 15, this)" class="option-card p-4 text-center font-bold">Grises / Miel</div>
+                        <div onclick="setAttr('ojos', 5, this)" class="option-card p-4 text-center font-bold">Marrones / Oscuros</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16">
+                <h3 class="text-xl font-black mb-8 uppercase text-center border-b-2 border-orange-100 pb-4">5. Estilo de Barba / Vello Facial</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div onclick="setAttr('barba', 15, this)" class="option-card p-6 text-center font-bold">Barba de 3 días</div>
+                    <div onclick="setAttr('barba', 20, this)" class="option-card p-6 text-center font-bold">Barba Larga / Vikinga</div>
+                    <div onclick="setAttr('barba', 5, this)" class="option-card p-6 text-center font-bold">Afeitado / Ninguna</div>
+                    <div onclick="setAttr('barba', 10, this)" class="option-card p-6 text-center font-bold">Bigote</div>
+                    <div onclick="setAttr('barba', 12, this)" class="option-card p-6 text-center font-bold">Perilla</div>
+                    <div onclick="setAttr('barba', 8, this)" class="option-card p-6 text-center font-bold">Pelo en pecho (Estilo Retro)</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 mb-8">
+                <div>
+                    <h3 class="font-black text-xl mb-6 uppercase text-orange-800">6. Idiomas (Cantidad)</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="setAttr('idiomas', 5, this)" class="option-card p-4 text-center font-bold">Sólo 1 (Nativo)</div>
+                        <div onclick="setAttr('idiomas', 15, this)" class="option-card p-4 text-center font-bold">2 Idiomas</div>
+                        <div onclick="setAttr('idiomas', 25, this)" class="option-card p-4 text-center font-bold">3 o más (Políglota)</div>
+                        <div onclick="setAttr('idiomas', 30, this)" class="option-card p-4 text-center font-bold">Hablo Árabe Fluido</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-black text-xl mb-6 uppercase text-orange-800">7. Nivel de Estudios</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="setAttr('estudios', 5, this)" class="option-card p-4 text-center font-bold">ESO / Bachiller</div>
+                        <div onclick="setAttr('estudios', 20, this)" class="option-card p-4 text-center font-bold">Universidad</div>
+                        <div onclick="setAttr('estudios', 30, this)" class="option-card p-4 text-center font-bold">Master / Doctorado</div>
+                        <div onclick="setAttr('estudios', 15, this)" class="option-card p-4 text-center font-bold">Autodidacta / Pro</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="anuncio w-full h-32">Anuncio (Banner de Cursos o Idiomas)</div>
+        </div>
+        <div class="text-center mb-20">
+            <button onclick="mostrarCarga()" class="w-full max-w-2xl py-10 bg-orange-600 text-white font-black rounded-[3rem] text-5xl shadow-[0_20px_50px_rgba(249,115,22,0.4)] hover:bg-orange-700 transition-all hover:scale-95 border-b-8 border-orange-900">
+                ¡OBTENER MI PRECIO! 🐫
+            </button>
+
+            <div id="loading" class="hidden mt-16 animate-bounce">
+                <div class="text-8xl mb-4">🐫📦</div>
+                <p class="text-2xl font-black text-orange-600 uppercase tracking-widest">Tu camello está cargando los resultados...</p>
+            </div>
+
+            <div id="resultado" class="hidden mt-16 p-12 bg-stone-900 text-white rounded-[4rem] text-center border-8 border-orange-500 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-transparent via-orange-400 to-transparent animate-pulse"></div>
+                <h2 class="text-3xl font-bold text-orange-400 uppercase tracking-[0.3em] mb-6 italic">Valoración Oficial 2026</h2>
+                <div class="text-[10rem] md:text-[14rem] leading-none font-black text-white my-4 drop-shadow-2xl">
+                    <span id="total">0</span>
+                </div>
+                <p class="text-4xl md:text-5xl font-black text-orange-500 uppercase tracking-tighter mb-10">CAMELLOS DE PURA RAZA</p>
+                
+                <button onclick="compartir()" class="bg-green-500 hover:bg-green-600 px-12 py-6 rounded-full font-black text-2xl flex items-center justify-center mx-auto gap-4 transition-transform hover:rotate-1 active:scale-90 shadow-xl">
+                    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="w-10 invert">
+                    COMPARTIR CON AMIGOS
+                </button>
+            </div>
+        </div>
+
+        <div class="anuncio w-full h-32 mb-16">Publicidad de Productos Relacionados</div>
+
+        <section class="mb-20">
+            <h2 class="text-4xl font-black text-center mb-12 uppercase italic text-orange-900 tracking-tighter">🛍️ Bazar del Desierto (Tienda de Regalos)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-[2rem] shadow-xl border-2 border-transparent hover:border-orange-500 transition-all text-center">
+                    <img src="https://m.media-amazon.com/images/I/71X8k+mS0pL._AC_SL1500_.jpg" class="h-44 mx-auto object-contain mb-4">
+                    <p class="font-black text-sm uppercase mb-2">Disfraz Profesional</p>
+                    <p class="text-orange-600 font-black text-2xl"></p>
+                    <button class="mt-4 w-full bg-orange-100 text-orange-700 py-2 rounded-xl font-bold hover:bg-orange-500 hover:text-white transition">VER EN AMAZON</button>
+                </div>
+                <div class="bg-white p-6 rounded-[2rem] shadow-xl border-2 border-transparent hover:border-orange-500 transition-all text-center">
+                    <img src="https://m.media-amazon.com/images/I/61m1N1b4P5L._AC_SL1000_.jpg" class="h-44 mx-auto object-contain mb-4">
+                    <p class="font-black text-sm uppercase mb-2">Peluche Gigante</p>
+                    <p class="text-orange-600 font-black text-2xl"></p>
+                    <button class="mt-4 w-full bg-orange-100 text-orange-700 py-2 rounded-xl font-bold hover:bg-orange-500 hover:text-white transition">VER EN AMAZON</button>
+                </div>
+                <div class="bg-white p-6 rounded-[2rem] shadow-xl border-2 border-transparent hover:border-orange-500 transition-all text-center">
+                    <img src="https://m.media-amazon.com/images/I/41Kx6-W6mTL._AC_.jpg" class="h-44 mx-auto object-contain mb-4">
+                    <p class="font-black text-sm uppercase mb-2">Camiseta Edición</p>
+                    <p class="text-orange-600 font-black text-2xl"></p>
+                    <button class="mt-4 w-full bg-orange-100 text-orange-700 py-2 rounded-xl font-bold hover:bg-orange-500 hover:text-white transition">VER EN AMAZON</button>
+                </div>
+                <div class="bg-white p-6 rounded-[2rem] shadow-xl border-2 border-transparent hover:border-orange-500 transition-all text-center">
+                    <img src="https://m.media-amazon.com/images/I/51rYp+2L4vL._AC_SL1000_.jpg" class="h-44 mx-auto object-contain mb-4">
+                    <p class="font-black text-sm uppercase mb-2">Máscara Látex</p>
+                    <p class="text-orange-600 font-black text-2xl"></p>
+                    <button class="mt-4 w-full bg-orange-100 text-orange-700 py-2 rounded-xl font-bold hover:bg-orange-500 hover:text-white transition">VER EN AMAZON</button>
+                </div>
+            </div>
+        </section>
+ <section class="bg-white p-10 md:p-16 rounded-[4rem] shadow-2xl border-t-8 border-orange-500 mb-20">
+            <h2 class="text-4xl font-black text-orange-600 mb-10 uppercase italic text-center underline decoration-orange-200">Todo sobre la Calculadora de Camellos</h2>
+            
+            <div class="space-y-12 text-lg leading-relaxed text-gray-700">
+                <div>
+                    <h3 class="font-black text-2xl text-orange-900 mb-4 italic">¿Cómo se interpreta el resultado?</h3>
+                    <p>Obtener una puntuación alta en nuestra calculadora significa que posees rasgos que históricamente se valoraban para la supervivencia y el estatus en las rutas comerciales. Una puntuación de **más de 70 camellos** te sitúa en la élite: joven, con formación y rasgos físicos destacados. Si has sacado menos de 40, ¡quizás es hora de aprender un nuevo idioma o dejarte barba!</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="bg-stone-50 p-8 rounded-[2rem] border-l-4 border-orange-400">
+                        <h4 class="font-black text-xl mb-3 uppercase">¿Realmente se usaban como moneda?</h4>
+                        <p class="text-sm">¡Absolutamente! En regiones del Cuerno de África y la Península Arábiga, los camellos eran el "patrón oro". Se usaban para pagar la dote (*mahr*), compensar disputas entre tribus y como reserva de valor. Un camello de pura raza podía valer lo mismo que 50 ovejas.</p>
+                    </div>
+                    <div class="bg-stone-50 p-8 rounded-[2rem] border-l-4 border-orange-400">
+                        <h4 class="font-black text-xl mb-3 uppercase">Origen del Meme Viral</h4>
+                        <p class="text-sm">Aunque la idea es ancestral, el meme moderno explotó en redes sociales como TikTok. La curiosidad por saber "cuánto valemos" de forma graciosa ha convertido este test en una herramienta de ligue y broma entre amigos en todo el mundo.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-black text-2xl text-orange-900 mb-4 italic">Preguntas sobre el Algoritmo</h3>
+                    <div class="space-y-4">
+                        <details class="bg-orange-50 p-6 rounded-2xl cursor-pointer">
+                            <summary class="font-bold">¿Por qué influye el color de ojos?</summary>
+                            <p class="mt-4 text-sm">En el contexto del meme, los rasgos menos comunes en zonas desérticas (como ojos azules o verdes) suelen recibir una puntuación "exótica" más alta, elevando el precio final en el mercado ficticio.</p>
+                        </details>
+                        <details class="bg-orange-50 p-6 rounded-2xl cursor-pointer">
+                            <summary class="font-bold">Sobre la dote real</summary>
+                            <p class="mt-4 text-sm">Historicamente,la dote media en las tribus nomadas oscilaba entre los 10 y 40 camellos.Si nuestro test te ha dado mas de 50 puedes considerarte una autentica joya de la corona en terminios de tradicion</p>
+                        </details>
+                        <details class="bg-orange-50 p-6 rounded-2xl cursor-pointer">
+    <summary class="font-bold">¿Cuánta agua bebe realmente un camello? 💧</summary>
+    <p class="mt-4 text-sm">¡Muchísima! Un camello sediento puede beber hasta 135 litros en solo 13 minutos. Lo más increíble es que no almacenan el agua en la joroba, sino en su sangre.</p>
+</details>
+
+<details class="bg-orange-50 p-6 rounded-2xl cursor-pointer">
+    <summary class="font-bold">¿Tienen tres párpados? 👀</summary>
+    <p class="mt-4 text-sm">Sí, tienen tres párpados para protegerse de las tormentas de arena. El tercero es una membrana fina que limpia el ojo sin tener que cerrarlo.</p>
+</details>
+
+<details class="bg-orange-50 p-6 rounded-2xl cursor-pointer">
+    <summary class="font-bold">¿Por qué son tan valiosos? 💰</summary>
+    <p class="mt-4 text-sm">Un camello de carreras "pura sangre" puede costar más de 1 millón de dólares en los Emiratos Árabes. ¡Tu test tiene una base real!</p>
+</details>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="anuncio w-full h-80 mt-16 text-xs">BLOQUE DE ANUNCIOS NATIVOS / RECOMENDADOS</div>
+        </section>
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-16 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <div class="flex justify-center gap-8 mb-8 font-bold uppercase text-xs tracking-widest">
+                <a href="javascript:void(0)" onclick="alert('AVISO LEGAL: Esta calculadora es un juego de parodia y entretenimiento. Los resultados no tienen valor económico real.')" class="hover:text-orange-500 transition">Aviso Legal</a>
+<a href="javascript:void(0)" onclick="alert('PRIVACIDAD: No almacenamos datos. El cálculo se realiza localmente en tu dispositivo.')" class="hover:text-orange-500 transition">Política de Privacidad</a>
+<a href="javascript:void(0)" onclick="alert('COOKIES: Usamos cookies técnicas para optimizar el rendimiento del sitio.')" class="hover:text-orange-500 transition">Cookies</a>
+
+
+            <p class="text-sm mb-4">© 2026 CamelCalculator.app - La calculadora de camellos original y gratuita.</p>
+            <p class="text-[10px] opacity-50 uppercase italic">Aviso: Este sitio web es exclusivamente para fines de entretenimiento. No se realizan transacciones reales de seres vivos ni tiene validez económica real.</p>
+        </div>
+    </footer>
+
+    <script>
+        let puntos = { genero: 0, cuerpo: 0, pelo: 0, ojos: 0, barba: 0, idiomas: 0, estudios: 0 };
+        
+        const langData = {
+            es: { title: "¿Cuál es tu precio real en el mercado del desierto?", btn: "¡OBTENER MI PRECIO! 🐫" },
+            en: { title: "What's your real price in the desert market?", btn: "GET MY PRICE 🐫" },
+            ar: { title: "ما هو سعرك الحقيقي في سوق الصحراء؟", btn: "احصل على السعر 🐫" }
+        };
+
+        function changeLang(lang) {
+            const t = langData[lang] || langData.es;
+            document.getElementById('main-title').innerText = t.title;
+            const btn = document.querySelector('button[onclick="mostrarCarga()"]');
+            if(btn) btn.innerText = t.btn;
+        }
+
+        function setAttr(tipo, pts, btn) {
+            puntos[tipo] = pts;
+            btn.parentElement.querySelectorAll('.option-card').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function mostrarCarga() {
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('resultado').classList.add('hidden');
+            setTimeout(calcular, 2000);
+        }
+
+        function calcular() {
+            const edad = parseInt(document.getElementById('edad').value);
+            const altura = parseInt(document.getElementById('altura').value);
+            const peso = parseInt(document.getElementById('peso').value);
+            
+            // FÓRMULA MAESTRA 2026
+            let base = (altura / 3) + (85 - edad) + (peso / 10);
+            let extra = puntos.genero + puntos.cuerpo + puntos.pelo + puntos.ojos + puntos.barba + puntos.idiomas + puntos.estudios;
+            let total = Math.floor(base + extra);
+
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('resultado').classList.remove('hidden');
+            document.getElementById('total').innerText = total;
+            document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function compartir() {
+            const val = document.getElementById('total').innerText;
+            const text = `🐫 ¡Increíble! Mi precio en el mercado del desierto es de ${val} camellos. ¿Cuánto vales tú? Averígualo aquí: ${window.location.href}`;
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
+        }
+</script>
+<div id="google_translate_element" style="display:none;"></div>
+
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'es', 
+    includedLanguages: 'en,ar,fr,de,it'
+  }, 'google_translate_element');
+}
+</script>
+
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+// Función para que las banderas activen el traductor
+function translatePage(langCode) {
+    var select = document.querySelector('select.goog-te-combo');
+    if (select) {
+        select.value = langCode;
+        select.dispatchEvent(new Event('change'));
+    }
+}
+</script>
+
+</body>
+</html>
+
